@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: a three-line draft checked against the 14-item manuscript guideline — methods present with a character locator, abstract and funding missing with advice — plus the measured benchmark precision/recall and a ready submission-pack scan">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: a three-line draft checked against the 14-item manuscript guideline — methods present with a character locator, abstract and funding missing with advice — plus the measured benchmark precision/recall and a ready submission-pack scan">
 </picture>
 
 # dsh-manuscript-check
@@ -29,8 +29,8 @@
 - **`submission_pack`** — scans a submission directory for manuscript, cover letter, numbered figures (detects numbering gaps), tables, supplements and declarations; writes a JSON + Markdown pack report.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check structure: text is split into sections and declarations, matched against 14–18-item guideline lists, scored into missing items with advice and present items with character locators, and a submission-pack scan or REP evidence is produced; the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check structure: text is split into sections and declarations, matched against 14–18-item guideline lists, scored into missing items with advice and present items with character locators, and a submission-pack scan or REP evidence is produced; the verdict stays with the reviewer">
 </picture>
 
 *Structure: analyze → check → record; `missing[]` and `analysis` are the two outputs, the pack scan writes JSON + Markdown under `root`, and a keyword match is presence, not adequacy. The token labels inside the diagram are the real function, tool and field names, so the same picture serves all five languages.*
@@ -107,7 +107,7 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 
 ## Evaluation
 
-![dsh-manuscript-check benchmark: a real run over 10 synthetic manuscripts — presence precision 0.9924 and recall 0.9630, item accuracy 0.9571, and two of the six measured item misses reported rather than hidden](docs/assets/dsh-manuscript-check-demo.gif)
+![dsh-manuscript-check benchmark: a real run over 10 synthetic manuscripts — presence precision 0.9924 and recall 0.9630, item accuracy 0.9571, and two of the six measured item misses reported rather than hidden](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 
 *Animated: the real stdout of `node bench/run-manuscripts.mjs` over the frozen `dsh-research-bench` manuscripts dataset (`BENCH_DIR` points at the sibling checkout; no network, deterministic output; re-run 2026-11-21). The last two lines are two of the six measured item misses — four of them are in the content-complete STROBE manuscript — and they are reported, not hidden.*
 

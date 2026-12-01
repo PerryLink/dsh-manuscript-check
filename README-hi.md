@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: तीन पंक्तियों का ड्राफ़्ट 14-आइटम manuscript दिशानिर्देश के विरुद्ध जाँचा गया — methods मौजूद है और कैरेक्टर लोकेटर के साथ आता है, abstract और funding अनुपस्थित हैं और सुझाव के साथ आते हैं — साथ में मापा गया बेंचमार्क precision/recall और तैयार सबमिशन-पैक स्कैन">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: तीन पंक्तियों का ड्राफ़्ट 14-आइटम manuscript दिशानिर्देश के विरुद्ध जाँचा गया — methods मौजूद है और कैरेक्टर लोकेटर के साथ आता है, abstract और funding अनुपस्थित हैं और सुझाव के साथ आते हैं — साथ में मापा गया बेंचमार्क precision/recall और तैयार सबमिशन-पैक स्कैन">
 </picture>
 
 # dsh-manuscript-check
@@ -27,8 +27,8 @@
 - **`submission_pack`** — सबमिशन निर्देशिका में मैन्युस्क्रिप्ट, कवर लेटर, क्रमांकित चित्र (क्रमांकन में अंतराल पकड़ता है), तालिकाएँ, परिशिष्ट और घोषणाएँ खोजता है; JSON + Markdown पैक रिपोर्ट लिखता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check संरचना: टेक्स्ट को अनुभागों और घोषणाओं में बाँटा जाता है, 14–18 आइटम की दिशानिर्देश सूचियों से मिलाया जाता है, सुझाव के साथ अनुपस्थित आइटम और कैरेक्टर लोकेटर के साथ मौजूद आइटम बनाए जाते हैं, और सबमिशन-पैक स्कैन या REP एविडेंस तैयार होता है; अंतिम निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check संरचना: टेक्स्ट को अनुभागों और घोषणाओं में बाँटा जाता है, 14–18 आइटम की दिशानिर्देश सूचियों से मिलाया जाता है, सुझाव के साथ अनुपस्थित आइटम और कैरेक्टर लोकेटर के साथ मौजूद आइटम बनाए जाते हैं, और सबमिशन-पैक स्कैन या REP एविडेंस तैयार होता है; अंतिम निर्णय समीक्षक के पास रहता है">
 </picture>
 
 *संरचना: विश्लेषण → जाँच → रिकॉर्ड; `missing[]` और `analysis` दो आउटपुट हैं, पैक स्कैन `root` के अंतर्गत JSON + Markdown लिखता है, और कीवर्ड का मिलना उपस्थिति है, पर्याप्तता नहीं। डायग्राम के अंदर टोकन लेबल असली फ़ंक्शन, टूल और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -105,7 +105,7 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 
 ## मूल्यांकन
 
-![dsh-manuscript-check बेंचमार्क: 10 सिंथेटिक मैन्युस्क्रिप्ट पर एक असली रन — उपस्थिति precision 0.9924 और recall 0.9630, आइटम सटीकता 0.9571, और छह मापी गई चूकों में से दो छिपाने के बजाय रिपोर्ट की गईं](docs/assets/dsh-manuscript-check-demo.gif)
+![dsh-manuscript-check बेंचमार्क: 10 सिंथेटिक मैन्युस्क्रिप्ट पर एक असली रन — उपस्थिति precision 0.9924 और recall 0.9630, आइटम सटीकता 0.9571, और छह मापी गई चूकों में से दो छिपाने के बजाय रिपोर्ट की गईं](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न `dsh-research-bench` manuscripts डेटासेट पर `pnpm run bench:manuscripts` का असली stdout (कोई नेटवर्क नहीं, डिटरमिनिस्टिक आउटपुट; 2026-11-21 को फिर से चलाया गया)। अंतिम दो पंक्तियाँ छह मापी गई चूकों में से दो हैं — इनमें से चार सामग्री-पूर्ण STROBE मैन्युस्क्रिप्ट में हैं — और उन्हें छिपाया नहीं, रिपोर्ट किया जाता है।*
 

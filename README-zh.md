@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-manuscript-check-hero-zh-light.webp" width="100%" alt="dsh-manuscript-check 配图：一份三行草稿按 manuscript 指南 14 项检查 —— 方法一节已存在并给出字符区间，摘要与资助声明缺失并附建议；下方是实测的基准 precision / recall 与投稿包扫描结果">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-zh-light.webp" width="100%" alt="dsh-manuscript-check 配图：一份三行草稿按 manuscript 指南 14 项检查 —— 方法一节已存在并给出字符区间，摘要与资助声明缺失并附建议；下方是实测的基准 precision / recall 与投稿包扫描结果">
 </picture>
 
 # dsh-manuscript-check
@@ -27,8 +27,8 @@
 - **`submission_pack`** —— 扫描投稿目录中的稿件、cover letter、编号图（能发现编号断档）、表格、补充材料与声明；写出 JSON + Markdown 材料包报告。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check 结构图：文本被拆成章节与声明，按 14–18 条的指南清单匹配，输出带建议的缺失项与带字符区间的已存在项，并产出投稿包扫描或 REP 证据；结论留给审阅人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check 结构图：文本被拆成章节与声明，按 14–18 条的指南清单匹配，输出带建议的缺失项与带字符区间的已存在项，并产出投稿包扫描或 REP 证据；结论留给审阅人">
 </picture>
 
 *结构：分析 → 检查 → 记录；`missing[]` 与 `analysis` 是两条输出，投稿包扫描把 JSON + Markdown 写进 `root`，关键词命中只代表“存在”而不代表“充分”。图内只有真实的函数名、工具名与字段名，五语共用同一张结构图。*
@@ -104,7 +104,7 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 
 ## 评测
 
-![dsh-manuscript-check 基准评测：10 篇合成稿件的真实运行 —— 存在性 precision 0.9924、recall 0.9630，条目准确率 0.9571，并如实列出 6 条实测误判中的两条](docs/assets/dsh-manuscript-check-demo.gif)
+![dsh-manuscript-check 基准评测：10 篇合成稿件的真实运行 —— 存在性 precision 0.9924、recall 0.9630，条目准确率 0.9571，并如实列出 6 条实测误判中的两条](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 
 *动图是 `node bench/run-manuscripts.mjs` 在冻结的 `dsh-research-bench` manuscripts 数据集上的真实 stdout（`BENCH_DIR` 指向同级 checkout；不联网、输出确定；2026-11-21 复跑）。末尾两行是 6 条实测误判中的两条 —— 其中四条出现在内容完整的 STROBE 稿件里，如实报告而不是隐藏。*
 

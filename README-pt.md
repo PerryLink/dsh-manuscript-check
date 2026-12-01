@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: um rascunho de três linhas verificado contra a diretriz manuscript de 14 itens — methods presente com localizador de caracteres, abstract e funding ausentes com orientações — além da precisão e da revocação medidas do benchmark e de uma varredura de pacote de submissão pronta">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: um rascunho de três linhas verificado contra a diretriz manuscript de 14 itens — methods presente com localizador de caracteres, abstract e funding ausentes com orientações — além da precisão e da revocação medidas do benchmark e de uma varredura de pacote de submissão pronta">
 </picture>
 
 # dsh-manuscript-check
@@ -27,8 +27,8 @@
 - **`submission_pack`** — varre um diretório de submissão em busca de manuscrito, carta de apresentação, figuras numeradas (detecta lacunas na numeração), tabelas, suplementos e declarações; escreve um relatório do pacote em JSON + Markdown.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check estrutura: o texto é dividido em seções e declarações, comparado com listas de 14–18 itens, pontuado em itens ausentes com orientações e itens presentes com localizadores de caracteres, e produz uma varredura do pacote de submissão ou evidência REP; o veredicto fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-flow-v5-light.svg" width="100%" alt="dsh-manuscript-check estrutura: o texto é dividido em seções e declarações, comparado com listas de 14–18 itens, pontuado em itens ausentes com orientações e itens presentes com localizadores de caracteres, e produz uma varredura do pacote de submissão ou evidência REP; o veredicto fica com o revisor">
 </picture>
 
 *Estrutura: analisar → verificar → registrar; `missing[]` e `analysis` são as duas saídas, a varredura do pacote escreve JSON + Markdown sob `root`, e uma correspondência de palavra-chave é presença, não suficiência. Os rótulos de token dentro do diagrama são os nomes reais de funções, ferramentas e campos, então a mesma imagem serve aos cinco idiomas.*
@@ -105,7 +105,7 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 
 ## Avaliação
 
-![dsh-manuscript-check benchmark: uma execução real sobre 10 manuscritos sintéticos — precisão 0.9924 e revocação 0.9630 de presença, exatidão por item 0.9571, e duas das seis omissões medidas reportadas em vez de escondidas](docs/assets/dsh-manuscript-check-demo.gif)
+![dsh-manuscript-check benchmark: uma execução real sobre 10 manuscritos sintéticos — precisão 0.9924 e revocação 0.9630 de presença, exatidão por item 0.9571, e duas das seis omissões medidas reportadas em vez de escondidas](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 
 *Animado: o stdout real de `pnpm run bench:manuscripts` sobre o dataset congelado do `dsh-research-bench` (sem rede, saída determinística; reexecutado em 2026-11-21). As duas últimas linhas são duas das seis omissões medidas — quatro estão no manuscrito STROBE de conteúdo completo — e são reportadas, não escondidas.*
 
