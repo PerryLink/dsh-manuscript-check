@@ -11,7 +11,7 @@
 
 *识别章节与声明并给出字符区间；起步版 CONSORT / STROBE / PRISMA 条目覆盖（14–18 项）；扫描投稿目录并输出 JSON + Markdown 报告。*
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
