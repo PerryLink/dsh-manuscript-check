@@ -7,7 +7,7 @@
 
 # dsh-manuscript-check
 
-当前版本 `0.1.9`。
+当前版本 `0.1.10`。
 
 **A pre-submission checklist — not a compliance verdict.**
 
@@ -108,6 +108,8 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 ## Evaluation
 
 ![dsh-manuscript-check benchmark: a real run over 10 synthetic manuscripts — presence precision 0.9924 and recall 0.9630, item accuracy 0.9571, and two of the six measured item misses reported rather than hidden](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real stdout of `node bench/run-manuscripts.mjs` over the frozen `dsh-research-bench` manuscripts dataset (`BENCH_DIR` points at the sibling checkout; no network, deterministic output; re-run 2026-11-21). The last two lines are two of the six measured item misses — four of them are in the content-complete STROBE manuscript — and they are reported, not hidden.*
 

@@ -105,7 +105,7 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 
 ## मूल्यांकन
 
-![dsh-manuscript-check बेंचमार्क: 10 सिंथेटिक मैन्युस्क्रिप्ट पर एक असली रन — उपस्थिति precision 0.9924 और recall 0.9630, आइटम सटीकता 0.9571, और छह मापी गई चूकों में से दो छिपाने के बजाय रिपोर्ट की गईं](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
+![dsh-manuscript-check बेंचमार्क: 10 सिंथेटिक मैन्युस्क्रिप्ट पर एक इलस्ट्रेटिव मॉकअप — उपस्थिति precision 0.9924 और recall 0.9630, आइटम सटीकता 0.9571, और छह मापी गई चूकों में से दो छिपाने के बजाय रिपोर्ट की गईं](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न `dsh-research-bench` manuscripts डेटासेट पर `pnpm run bench:manuscripts` का असली stdout (कोई नेटवर्क नहीं, डिटरमिनिस्टिक आउटपुट; 2026-11-21 को फिर से चलाया गया)। अंतिम दो पंक्तियाँ छह मापी गई चूकों में से दो हैं — इनमें से चार सामग्री-पूर्ण STROBE मैन्युस्क्रिप्ट में हैं — और उन्हें छिपाया नहीं, रिपोर्ट किया जाता है।*
 
