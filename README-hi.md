@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: तीन पंक्तियों का ड्राफ़्ट 14-आइटम manuscript दिशानिर्देश के विरुद्ध जाँचा गया — methods मौजूद है और कैरेक्टर लोकेटर के साथ आता है, abstract और funding अनुपस्थित हैं और सुझाव के साथ आते हैं — साथ में मापा गया बेंचमार्क precision/recall और तैयार सबमिशन-पैक स्कैन">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png" width="100%" alt="dsh-manuscript-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में reporting_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>reporting_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `test/analyze-pack.spec.ts` में इनलाइन संश्लेषित CONSORT-शैली पांडुलिपि है, और आउटपुट चारों चेकलिस्टों की वास्तविक कवरेज (manuscript 14/14, CONSORT 18/18, STROBE 10/16, PRISMA 6/17) तथा 17 अनुपस्थित आइटम हैं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-manuscript-check
+
+वर्तमान संस्करण `0.1.12`।
 
 **सबमिशन से पहले की जाँच-सूची — अनुपालन का निर्णय नहीं।**
 
@@ -104,6 +105,8 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 - PDF/DOCX असुरक्षित तरीके से पार्स होने के बजाय स्पष्ट संदेश के साथ अस्वीकृत होते हैं।
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए प्रत्येक कैप्चर अपने इनपुट का स्रोत `capture.json` और बैच के `spec-<repo>.json` में `input_constructed`/`input_note` के रूप में दर्ज करता है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ![dsh-manuscript-check बेंचमार्क: 10 सिंथेटिक मैन्युस्क्रिप्ट पर एक इलस्ट्रेटिव मॉकअप — उपस्थिति precision 0.9924 और recall 0.9630, आइटम सटीकता 0.9571, और छह मापी गई चूकों में से दो छिपाने के बजाय रिपोर्ट की गईं](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 

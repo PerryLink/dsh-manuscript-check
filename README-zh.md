@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-zh-light.webp" width="100%" alt="dsh-manuscript-check 配图：一份三行草稿按 manuscript 指南 14 项检查 —— 方法一节已存在并给出字符区间，摘要与资助声明缺失并附建议；下方是实测的基准 precision / recall 与投稿包扫描结果">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png" width="100%" alt="dsh-manuscript-check 真实工具结果卡片：DeepSeek Harness Web UI 中 reporting_check 工具调用展开后的输入参数与工具真实返回的输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>reporting_check</code> 工具结果的真实渲染——输入为仓内 `test/analyze-pack.spec.ts` 内联的合成 CONSORT 风格稿件，输出是四套报告清单的真实覆盖结果（manuscript 14/14、CONSORT 18/18、STROBE 10/16、PRISMA 6/17）与 17 条缺失项。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-manuscript-check
+
+当前版本 `0.1.12`。
 
 **投稿前的检查清单 —— 不是合规结论。**
 
@@ -103,6 +104,8 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 - PDF/DOCX 会以明确提示拒绝，而不是不安全地解析。
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入来源与构造说明逐仓记在 `capture.json` 的 `input_constructed`/`input_note` 与同批 `spec-<repo>.json`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ![dsh-manuscript-check 基准评测：10 篇合成稿件的真实运行 —— 存在性 precision 0.9924、recall 0.9630，条目准确率 0.9571，并如实列出 6 条实测误判中的两条](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 

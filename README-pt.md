@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-hero-en-light.webp" width="100%" alt="dsh-manuscript-check: um rascunho de três linhas verificado contra a diretriz manuscript de 14 itens — methods presente com localizador de caracteres, abstract e funding ausentes com orientações — além da precisão e da revocação medidas do benchmark e de uma varredura de pacote de submissão pronta">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-manuscript-check: a chamada reporting_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real da ferramenta">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>reporting_check</code> — a entrada é o manuscrito sintético estilo CONSORT inline em `test/analyze-pack.spec.ts` do repositório, e a saída é a cobertura real das quatro listas (manuscript 14/14, CONSORT 18/18, STROBE 10/16, PRISMA 6/17) mais 17 itens em falta. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-manuscript-check
+
+Versão atual `0.1.12`.
 
 **Uma lista de verificação antes da submissão — não um veredicto de conformidade.**
 
@@ -104,6 +105,8 @@ dsh --profile <name> --dump-config | grep dsh-manuscript-check
 - PDF/DOCX são rejeitados com uma mensagem clara em vez de serem analisados de forma insegura.
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que cada captura regista a origem da sua entrada em `input_constructed`/`input_note` no `capture.json` e no `spec-<repo>.json` do lote; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ![dsh-manuscript-check benchmark: uma mockup ilustrativo (saída real renderizada) sobre 10 manuscritos sintéticos — precisão 0.9924 e revocação 0.9630 de presença, exatidão por item 0.9571, e duas das seis omissões medidas reportadas em vez de escondidas](https://raw.githubusercontent.com/PerryLink/dsh-manuscript-check/main/docs/assets/dsh-manuscript-check-demo.gif)
 

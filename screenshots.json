@@ -1,0 +1,56 @@
+[
+  {
+    "path": "docs/assets/dsh-manuscript-check-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "dsh-manuscript-check generated hero banner (English, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-manuscript-check-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "dsh-manuscript-check generated hero banner (Chinese, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-manuscript-check-demo.gif",
+    "kind": "demo",
+    "alt": "Animated dsh-manuscript-check terminal session",
+    "caption": "Illustrative mockup: generated demo frames retained for external links.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-manuscript-check real tool-result card: the reporting_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the reporting_check tool result from a fixture session built with the plugin's real output. The input is the synthetic CONSORT-style manuscript inline in the repo's own test/analyze-pack.spec.ts; the output is the tool's genuine four-guideline coverage — manuscript 14/14 and CONSORT 18/18 target met, STROBE 10/16 and PRISMA 6/17 below target — with the flat list of 17 missing items. The same turn made a real manuscript_check call. Not a mockup, and the checklist is keyword-based presence, not a compliance verdict.",
+    "real": true,
+    "input_constructed": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:17:32.880Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/toolview-manuscript-check-20261213/session.v4.jsonl",
+    "session_id": "toolview-manuscript-check-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-y/scripts/capture-real-y.mjs <token-url-file> toolview-manuscript-check-20261213 reporting_check docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png facts.json",
+    "input_note": "The repository ships no samples/quickstart. The tool input is the synthetic CONSORT-style manuscript that lives inline in the repo's own test test/analyze-pack.spec.ts (extracted verbatim; the first manuscript_check call runs with persist:false so the second call can register its page-once evidence). The output is the tool's genuine render() text.",
+    "selectors": {
+      "tool_card": "[data-tool=\"reporting_check\"]",
+      "card_state_ok": "[data-tool=\"reporting_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"reporting_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 2 real tool calls (manuscript_check with persist:false → reporting_check on the same real render); the capture expands the [data-tool=\"reporting_check\"] card",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"reporting_check\" and the real input manuscript text starting \"# A randomized controlled trial of a synthetic intervention\"",
+      "output is the tool's real render() text: \"reporting_check:\", the four guideline lines (manuscript 14/14 target met, CONSORT 18/18 target met, STROBE 10/16 below target, PRISMA 6/17 below target) and \"missing items: 17\" followed by the flat missing list",
+      "the same fixture session contains the real manuscript_check output (\"CONSORT starter checklist (randomized trials): 18/18 (100%) target met\")",
+      "input construction recorded: the manuscript is the repo's own inline test fixture test/analyze-pack.spec.ts; no network",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "a4b7e809d150dbbc781855228b0d70232bd9f31b15301a5f8be7ef78847ae9fd",
+    "image_bytes": 134531
+  }
+]
