@@ -65,6 +65,12 @@ const SECTION_PATTERNS: ReadonlyArray<{ name: string; pattern: RegExp }> = [
 /** Core sections a research manuscript is expected to have. */
 const CORE_SECTIONS = ['abstract', 'introduction', 'methods', 'results', 'discussion'] as const
 
+/** Map a heading to a canonical section, tolerating leading numbering such as `2.` or `3)`. */
+function sectionNameOf(heading: string): string | undefined {
+  const stripped = heading.replace(/^\s*\d+(?:\.\d+)*(?:[.)、．:]\s*|\s+)/u, '').trim()
+  return SECTION_PATTERNS.find(entry => entry.pattern.test(stripped))?.name
+}
+
 /**
  * Split the text into sections using markdown headings or ALL-CAPS/Title lines.
  * @param text - the manuscript text.
@@ -74,16 +80,16 @@ export function splitSections(text: string): SectionRange[] {
   const headings: Array<{ name: string; heading: string; index: number; length: number }> = []
   for (const match of text.matchAll(/^#{1,6}[ \t]+(.+?)[ \t]*$/gmu)) {
     const heading = match[1]!.trim()
-    const name = SECTION_PATTERNS.find(entry => entry.pattern.test(heading))?.name ?? heading.toLowerCase().slice(0, 40)
+    const name = sectionNameOf(heading) ?? heading.toLowerCase().slice(0, 40)
     headings.push({ name, heading, index: match.index, length: match[0].length })
   }
   // Also scan plain-text headings even when markdown headings exist: a
   // manuscript may use a markdown title and plain ALL-CAPS/Title sections.
   // Only recognized section names are accepted here, so author/affiliation
   // lines are not invented as sections.
-  for (const match of text.matchAll(/^([A-Z][A-Za-z ]{2,40})[ \t]*$/gmu)) {
-    const heading = match[1]!.trim()
-    const name = SECTION_PATTERNS.find(entry => entry.pattern.test(heading))?.name
+  for (const match of text.matchAll(/^(?:\d+(?:\.\d+)*[.)、．:]?\s+)?[A-Z][A-Za-z ]{2,40}[ \t]*$/gmu)) {
+    const heading = match[0].trim()
+    const name = sectionNameOf(heading)
     if (name === undefined) continue
     if (headings.some(existing => existing.index === match.index)) continue
     headings.push({ name, heading, index: match.index, length: match[0].length })
@@ -149,7 +155,10 @@ export function analyzeManuscript(text: string, guidelines: readonly Guideline[]
   const sections = splitSections(text)
   const present = new Set(sections.map(section => section.name))
   const missingCoreSections = CORE_SECTIONS.filter(name => !present.has(name))
-  const wordCount = text.split(/\s+/u).filter(token => token !== '').length
+  const wordCount = text
+    .split(/\s+/u)
+    .filter(token => token !== '')
+    .reduce((sum, token) => sum + (token.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu)?.length ?? 1), 0)
   const results = guidelines.map(guideline => checkGuideline(text, guideline))
   const notes: string[] = []
   notes.push('item presence is detected by keyword patterns; a present statement can be missed when authors use different wording')

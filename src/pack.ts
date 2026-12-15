@@ -44,7 +44,7 @@ function kindOf(relative: string): PackEntry['kind'] {
   if (/(cover.?letter|submission.?letter)/u.test(base)) return 'cover-letter'
   if (/(response|rebuttal|reviewer)/u.test(base) && /\.(md|txt|docx|pdf)$/u.test(base)) return 'reviewer-response'
   if (/(manuscript|paper|main)\.(docx?|pdf|tex|md)$/u.test(base)) return 'manuscript'
-  if (/^fig(ure)?[\s_-]?\d+\.(png|jpe?g|tiff?|eps|svg|pdf)$/u.test(base)) return 'figure'
+  if (/^fig(ure)?[\s_-]?(?:s[\s_-]?)?\d+[a-z]?\.(png|jpe?g|tiff?|eps|svg|pdf)$/u.test(base)) return 'figure'
   if (/^table[\s_-]?\d+\.(docx?|csv|xlsx|pdf)$/u.test(base)) return 'table'
   if (/(supplement|appendix)/u.test(base)) return 'supplement'
   if (/(declaration|ethics|consent|funding|conflict|data.?availability)/u.test(base) && /\.(md|txt|docx|pdf)$/u.test(base)) return 'declarations'
@@ -75,7 +75,7 @@ export async function scanPack(root: string, options: { recursive?: boolean; max
       if (entry.name.startsWith('.') || entry.name === 'node_modules') continue
       const absolute = path.join(directory, entry.name)
       if (entry.isDirectory()) {
-        if (depth < (options.recursive === true ? 2 : 0) || entry.name.toLowerCase() === 'figures') await walk(absolute, depth + 1)
+        if (depth < (options.recursive === true ? 1 : 0) || entry.name.toLowerCase() === 'figures') await walk(absolute, depth + 1)
         continue
       }
       if (!entry.isFile()) continue
@@ -88,7 +88,7 @@ export async function scanPack(root: string, options: { recursive?: boolean; max
 
   const figures = entries.filter(entry => entry.kind === 'figure').map(entry => entry.path)
   const numbers = figures
-    .map(file => Number(/^fig(?:ure)?[\s_-]?(\d+)/iu.exec(path.basename(file))?.[1] ?? Number.NaN))
+    .map(file => Number(/^fig(?:ure)?[\s_-]?(?:s[\s_-]?)?(\d+)/iu.exec(path.basename(file))?.[1] ?? Number.NaN))
     .filter(value => Number.isFinite(value))
     .sort((left, right) => left - right)
   const figureGaps: number[] = []

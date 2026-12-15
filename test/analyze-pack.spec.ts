@@ -7,7 +7,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { checkGuideline, splitSections } from '../src/analyze.ts'
+import { analyzeManuscript, checkGuideline, splitSections } from '../src/analyze.ts'
 import { GUIDELINES, guidelineOf } from '../src/guidelines.ts'
 import { scanPack } from '../src/pack.ts'
 import { detectGuidelines } from '../src/runtime.ts'
@@ -72,6 +72,13 @@ describe('sections', () => {
     const sections = splitSections('# A trial title\n\nABSTRACT\nText.\n\nMETHODS\nMore text.\n\nRESULTS\nDone.\n')
     expect(sections.map(section => section.name)).toEqual(['a trial title', 'abstract', 'methods', 'results'])
   })
+
+  it('recognises numbered markdown and plain-text section headings', () => {
+    const markdown = splitSections('## 2. Methods\n## 3. Results\n## 4. Discussion\n')
+    expect(markdown.map(section => section.name)).toEqual(['methods', 'results', 'discussion'])
+    const plain = splitSections('1. Introduction\nText.\n')
+    expect(plain.map(section => section.name)).toEqual(['introduction'])
+  })
 })
 
 describe('guidelines', () => {
@@ -122,6 +129,24 @@ describe('submission pack', () => {
     expect(report.issues.map(issue => issue.code)).toContain('no_declarations_file')
   })
 
+  it('recognises panel suffixes and supplementary figure prefixes', async () => {
+    await writeFile(path.join(root, 'Figure1A.png'), Buffer.from([1]))
+    await writeFile(path.join(root, 'Figure2B.png'), Buffer.from([2]))
+    await writeFile(path.join(root, 'Figure S1.png'), Buffer.from([3]))
+    const report = await scanPack(root)
+    expect([...report.figures].sort()).toEqual(['Figure S1.png', 'Figure1A.png', 'Figure2B.png'])
+    expect(report.issues.some(issue => issue.code === 'no_figures')).toBe(false)
+  })
+
+  it('recursive scanning descends one extra level, not two', async () => {
+    await mkdir(path.join(root, 'sub', 'deep'), { recursive: true })
+    await writeFile(path.join(root, 'sub', 'cover-letter.md'), 'Dear editor', 'utf8')
+    await writeFile(path.join(root, 'sub', 'deep', 'manuscript.md'), 'Deep manuscript', 'utf8')
+    const report = await scanPack(root, { recursive: true })
+    expect(report.entries.some(entry => entry.path === 'sub/cover-letter.md')).toBe(true)
+    expect(report.entries.some(entry => entry.path === 'sub/deep/manuscript.md')).toBe(false)
+  })
+
   it('caps the number of scanned entries and reports truncation', async () => {
     await writeFile(path.join(root, 'manuscript.md'), MANUSCRIPT, 'utf8')
     await writeFile(path.join(root, 'cover-letter.md'), 'Dear editor', 'utf8')
@@ -136,5 +161,12 @@ describe('submission pack', () => {
     const report = await scanPack(root)
     expect(report.ready).toBe(false)
     expect(report.issues.find(issue => issue.code === 'no_manuscript')?.severity).toBe('error')
+  })
+})
+
+describe('word count', () => {
+  it('counts CJK characters individually while keeping whitespace tokens for Latin text', () => {
+    expect(analyzeManuscript('中文 测试', [], []).wordCount).toBe(4)
+    expect(analyzeManuscript('two english words', [], []).wordCount).toBe(3)
   })
 })
