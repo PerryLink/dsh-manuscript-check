@@ -6,7 +6,7 @@
 
 # dsh-manuscript-check
 
-当前版本 `0.1.15`。
+当前版本 `0.1.16`。
 
 **A pre-submission checklist — not a compliance verdict.**
 

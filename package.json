@@ -1,6 +1,6 @@
 {
   "name": "dsh-manuscript-check",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Pre-submission checklist for DeepSeek Harness: manuscript structure and declarations, starter CONSORT/STROBE/PRISMA keyword coverage with locators, and submission-pack scans (cover letter, numbered figures, tables, supplements) with JSON/MD reports. Checklist only.",
   "author": "PerryLink contributors",
   "repository": {

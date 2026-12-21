@@ -6,7 +6,7 @@
 
 # dsh-manuscript-check
 
-Versión actual `0.1.15`.
+Versión actual `0.1.16`.
 
 **Una lista de comprobación previa al envío — no un veredicto de cumplimiento.**
 
