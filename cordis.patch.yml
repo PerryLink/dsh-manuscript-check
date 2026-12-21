@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. All checks are local; nothing is uploaded or converted.
 - insert:
-    - id: dsh-manuscript-check
+    - id: perrylink-manuscript-check
       name: dsh-manuscript-check
       config:
         enabled: true
