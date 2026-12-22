@@ -1,6 +1,6 @@
 {
   "name": "dsh-manuscript-check",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Pre-submission manuscript checklist for DeepSeek Harness: detects sections and declarations with character locators, checks starter CONSORT, STROBE, and PRISMA coverage, and scans submission packs for figures, tables, cover letters, and supplements.",
   "author": "PerryLink contributors",
   "repository": {
