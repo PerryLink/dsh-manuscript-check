@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-manuscript-check-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-manuscript-check generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-manuscript-check-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-manuscript-check generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-manuscript-check-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-manuscript-check terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-manuscript-check real tool-result card: the reporting_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the reporting_check tool result from a fixture session built with the plugin's real output. The input is the synthetic CONSORT-style manuscript inline in the repo's own test/analyze-pack.spec.ts; the output is the tool's genuine four-guideline coverage — manuscript 14/14 and CONSORT 18/18 target met, STROBE 10/16 and PRISMA 6/17 below target — with the flat list of 17 missing items. The same turn made a real manuscript_check call. Not a mockup, and the checklist is keyword-based presence, not a compliance verdict.",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the reporting_check tool result on the synthetic CONSORT-style manuscript fixture (manuscript 14/14, CONSORT 18/18, STROBE 10/16, PRISMA 6/17, 17 missing items).",
     "real": true,
     "input_constructed": true,
     "dsh_version": "dsh-v0.3.0-rc.1",

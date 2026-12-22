@@ -1,7 +1,7 @@
 {
   "name": "dsh-manuscript-check",
   "version": "0.1.17",
-  "description": "Pre-submission checklist for DeepSeek Harness: manuscript structure and declarations, starter CONSORT/STROBE/PRISMA keyword coverage with locators, and submission-pack scans (cover letter, numbered figures, tables, supplements) with JSON/MD reports. Checklist only.",
+  "description": "Pre-submission manuscript checklist for DeepSeek Harness: detects sections and declarations with character locators, checks starter CONSORT, STROBE, and PRISMA coverage, and scans submission packs for figures, tables, cover letters, and supplements.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
@@ -32,6 +32,7 @@
     "README-zh.md",
     "LICENSE",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
@@ -45,7 +46,6 @@
     }
   },
   "keywords": [
-    "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "research",
