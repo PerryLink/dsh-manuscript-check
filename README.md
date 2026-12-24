@@ -61,7 +61,7 @@ Coverage targets, character caps, persistence options, and error codes are docum
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.4` · Node.js `>=24.9.0 <25` · OS: Windows / macOS / Linux · License: Apache-2.0
+DeepSeek Harness `>=0.4.0-alpha.1` · Node.js `>=24.9.0 <25` · OS: Windows / macOS / Linux · License: Apache-2.0
 <!-- automd:compat -->
 
 ## Extensions & Advanced Usage
