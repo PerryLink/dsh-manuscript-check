@@ -24,7 +24,7 @@
 dsh plugin --profile <name> add dsh-research-core dsh-manuscript-check
 ```
 
-对 `.md`/`.txt`/`.tex` 稿件运行 `manuscript_check`，用 `reporting_check` 一次性核对多套报告规范，并在上传前用 `submission_pack` 扫描整个投稿文件夹。
+安装后在对话中直接试一句：`用 manuscript_check 按 auto 规范检查 ./manuscript.md，再用 submission_pack 扫描 ./submission/ 投稿目录`。需要一次性核对多套规范时可调用 `reporting_check`。
 
 ## 核心能力
 

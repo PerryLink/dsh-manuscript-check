@@ -24,7 +24,7 @@ Install `dsh-research-core` and `dsh-manuscript-check` into your DeepSeek Harnes
 dsh plugin --profile <name> add dsh-research-core dsh-manuscript-check
 ```
 
-Run `manuscript_check` on a `.md`/`.txt`/`.tex` manuscript, `reporting_check` to screen multiple guidelines at once, and `submission_pack` to audit a submission folder before upload.
+Try a first prompt in chat: `Run manuscript_check on ./manuscript.md with guideline "auto", then run submission_pack on ./submission/`. Use `reporting_check` when screening multiple guidelines at once.
 
 ## Core Capabilities
 
