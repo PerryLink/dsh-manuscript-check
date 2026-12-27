@@ -31,6 +31,7 @@ export function makeSubmissionPackTool(runtime: ManuscriptRuntime) {
       '',
       'Looks for a manuscript file, a cover letter, numbered figures (with gap detection), tables, supplementary material and a declarations file. Reports missing pieces; never renames, converts or uploads anything. Writes a JSON + Markdown report under `<root>/exports`.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {
       path: { type: 'string', description: 'Workspace-relative submission directory (default: workspace root).' },
       recursive: { type: 'boolean', description: 'Descend one extra level (figures/ is always scanned).' },
@@ -45,7 +46,8 @@ export function makeSubmissionPackTool(runtime: ManuscriptRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'submission_pack aborted' } }
       const request = args as { path?: string; recursive?: boolean }
       try {
         const result = await runtime.pack({

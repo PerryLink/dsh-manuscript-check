@@ -32,6 +32,7 @@ export function makeReportingCheckTool(runtime: ManuscriptRuntime) {
       '',
       'Same keyword-based detection as manuscript_check, but the caller chooses the guideline list (e.g. ["consort","manuscript"]) and gets a flat list of missing items with advice, ready to paste into a submission checklist. Coverage below the guideline target is flagged.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {
       text: { type: 'string', description: 'Manuscript text (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative manuscript path.' },
@@ -49,7 +50,8 @@ export function makeReportingCheckTool(runtime: ManuscriptRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'reporting_check aborted' } }
       const request = args as { text?: string; path?: string; guidelines?: string[] }
       try {
         const result = await runtime.check({

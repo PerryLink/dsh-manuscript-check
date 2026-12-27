@@ -34,6 +34,7 @@ export function makeManuscriptCheckTool(runtime: ManuscriptRuntime) {
       '',
       'Presence is keyword-based: a missing item is reported with advice and a locator, but this is a checklist, not a compliance verdict — a present statement can be missed when the wording differs. Accepts .md/.txt/.tex; PDF/DOCX must be converted (PDF text: dsh-doc-anchor).',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       text: { type: 'string', description: 'Manuscript text (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative .md/.txt/.tex manuscript.' },
@@ -56,7 +57,8 @@ export function makeManuscriptCheckTool(runtime: ManuscriptRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'manuscript_check aborted' } }
       const request = args as Parameters<ManuscriptRuntime['check']>[0]
       try {
         const result = await runtime.check(request)
