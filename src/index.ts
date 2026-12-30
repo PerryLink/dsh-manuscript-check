@@ -13,6 +13,7 @@ import { ManuscriptRuntime, type EvidencePort } from './runtime.ts'
 import { makeManuscriptCheckTool } from './tools/manuscript-check.ts'
 import { makeReportingCheckTool } from './tools/reporting-check.ts'
 import { makeSubmissionPackTool } from './tools/submission-pack.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'manuscript-check'
@@ -43,8 +44,8 @@ export { makeSubmissionPackTool } from './tools/submission-pack.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('manuscript-check')
   if (!resolved.enabled) {
