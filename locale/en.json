@@ -2,6 +2,6 @@
   "meta": {
     "title": "Pre-Submission Manuscript Check",
     "description": "Pre-submission manuscript and submission-pack checklist for DeepSeek Harness: detects sections and declarations with character locators, checks starter CONSORT, STROBE, and PRISMA coverage, and scans submission folders into JSON and Markdown reports.",
-    "detail": "Provides offline manuscript_check, reporting_check, and submission_pack tools with actionable missing-item advice and figure-numbering gap detection."
+    "detail": "docs/MARKET-en.md"
   }
 }

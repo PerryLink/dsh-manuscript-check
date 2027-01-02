@@ -2,6 +2,6 @@
   "meta": {
     "title": "投稿前稿件检查",
     "description": "面向 DeepSeek Harness 的投稿前稿件与材料包检查工具：识别章节结构与伦理/基金/数据声明字符锚点，核查 CONSORT、STROBE 与 PRISMA 起步条目覆盖率，并扫描投稿目录生成 JSON 与 Markdown 报告。",
-    "detail": "提供 manuscript_check、reporting_check 与 submission_pack 三个离线只读工具，输出待补项建议与图表编号缺口提示。"
+    "detail": "docs/MARKET-zh.md"
   }
 }

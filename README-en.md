@@ -1,66 +1,87 @@
 # dsh-manuscript-check
 
-[![npm version](https://img.shields.io/npm/v/dsh-manuscript-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-manuscript-check)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-manuscript-check?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-manuscript-check?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**Pre-submission manuscript and submission-pack checklist for DeepSeek Harness: sections, declarations, starter CONSORT/STROBE/PRISMA coverage, and directory scans.**
 
-**Pre-submission manuscript checklist for DeepSeek Harness: detects sections and declarations with character locators, checks starter CONSORT, STROBE, and PRISMA coverage, and scans submission packs for figures, tables, cover letters, and supplements.**
+![dsh-manuscript-check real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-manuscript-check-tool-card-2026-12-13.png)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+### Try This First
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> Run `manuscript_check` on `./manuscript.md` with guideline `"auto"`, then run `submission_pack` on `./submission/`.
+
+## Overview
+
+`dsh-manuscript-check` runs a deterministic pre-submission checklist on draft manuscripts and submission folders. It locates standard IMRaD sections and declarations with exact character ranges, checks starter **CONSORT**, **STROBE**, and **PRISMA** item coverage (14–18 items), scans submission directories for cover letters, numbered figures (flagging numbering gaps), tables, and supplements, and records optional REP v1 evidence.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install `dsh-research-core` and `dsh-manuscript-check` into your DeepSeek Harness profile:
 
 ```bash
-dsh plugin --profile <name> add dsh-manuscript-check
+dsh plugin --profile <name> add dsh-research-core dsh-manuscript-check
 ```
 
-2. Verify the plugin is mounted:
+Try a first prompt in chat: `Run manuscript_check on ./manuscript.md with guideline "auto", then run submission_pack on ./submission/`. Use `reporting_check` when screening multiple guidelines at once.
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-manuscript-check'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-manuscript-check' -Context 0,4
-```
+## Core Capabilities
 
-3. Uninstall anytime:
+- **Manuscript & Single-Guideline Check (`manuscript_check`)**: Detects standard sections (title, abstract, introduction, methods, results, discussion, conclusion) and declarations (ethics, consent, funding, conflicts, data availability, contributions, registration), then evaluates `manuscript` (14 items, 80% target), `consort` (18 items, 75%), `strobe` (16 items, 75%), `prisma` (17 items, 75%), or `auto`.
+- **Multi-Guideline Flat Missing List (`reporting_check`)**: Screens several reporting guidelines simultaneously and returns a flat missing-item list with actionable advice ready to paste into a submission checklist.
+- **Submission-Directory Audit (`submission_pack`)**: Scans a submission folder for manuscript, cover letter, numbered figures (catching gaps such as Figure 1 → Figure 3), tables, supplements, and declarations, exporting JSON and Markdown pack reports.
 
-```bash
-dsh plugin --profile <name> remove dsh-manuscript-check
-```
+## How It Works
 
-### Try this first after install
+![dsh-manuscript-check analysis and pack scan flow](docs/assets/dsh-manuscript-check-flow-v5-light.svg)
 
-> Use dsh-manuscript-check to run a quick dry-run check on my current workspace and summarize the results.
+1. `manuscript_check` validates path containment inside `workspaceRoot` and enforces a pre-read byte cap before splitting sections and matching guideline patterns.
+2. Matched items record exact character offsets; missing items carry concrete remediation advice and optional REP v1 evidence persistence.
+3. `submission_pack` inspects filenames in the target directory without moving or renaming any file, writing JSON and Markdown reports under `<root>`.
 
-### Install from DSH Desktop Marketplace
+## Commands, Tools & UI
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+| Tool | Purpose |
+| --- | --- |
+| `manuscript_check` | Checks manuscript sections, declarations, and one guideline (`manuscript`, `consort`, `strobe`, `prisma`, or `auto`) |
+| `reporting_check` | Evaluates multiple reporting guidelines at once and outputs a flat missing-item checklist |
+| `submission_pack` | Scans a submission directory for manuscript, cover letter, numbered figures, tables, supplements, and declarations |
 
-## Capabilities
+## Configuration
 
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
+Coverage targets, character caps, persistence options, and error codes are documented in [docs/configuration.md](docs/configuration.md).
 
-## Permissions & Security Boundary
+## Security Boundaries, Permissions & Known Limitations
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+- **Read-only on manuscripts & pre-read byte cap**: Never modifies, converts, or renames submission files; enforces `realpath` containment and rejects oversized files before loading into memory.
+- **Keyword presence, not compliance verdict**: Starter checklists (14–18 items) detect keyword presence rather than methodological adequacy and do not replace certified CONSORT/STROBE/PRISMA checklists or journal-specific style rules.
+- **Plain text formats only**: Accepts `.md`, `.txt`, and `.tex`; extract PDF text with `dsh-doc-anchor` or convert DOCX first.
+
+## Compatibility
+
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+
+## Extensions & Advanced Usage
+
+- **Synthetic benchmark**: Run `pnpm run bench:manuscripts` against the companion `dsh-research-bench` manuscripts dataset to reproduce precision/recall metrics locally without network access.
+
+## FAQ
+
+**Is coverage below 75% or 80% treated as an error?**
+No. It is flagged as "below target" so you can review which missing items actually apply to your study design.
+
+**Does `submission_pack` rename or reorganize my figure files?**
+No. It is strictly read-only and only reports missing files or figure-numbering gaps.
+
+## Ecosystem & Interoperability
+
+`dsh-manuscript-check` is bundled in `dsh-research-pack` and integrates with `dsh-research-core`, `dsh-doc-anchor`, `dsh-cite-verify`, `dsh-claim-verify`, and `dsh-academic-workbench`. See the full plugin family in [docs/family.md](docs/family.md).
 
 ## Development & License
 
 ```bash
 pnpm install
 pnpm test
+pnpm build
 ```
 
-Released under the Apache-2.0 License.
+Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek.
